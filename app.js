@@ -343,7 +343,7 @@ function drawYear() {
   const w = v => (v / top * (innerWidth < 600 ? 45 : 72)).toFixed(1) + '%';
   const parts = [y.bus && T(`バス ${yen(y.bus)}${y.pass ? '（3か月券の1年分）' : ''}`, `Bus ${yen(y.bus)}${y.pass ? ' (three-month passes for a year)' : ''}`), y.flex && T(`あんなカー ${yen(y.flex)}`, `Anna-car ${yen(y.flex)}`), y.jr && T(`JR ${yen(y.jr)}`, `JR ${yen(y.jr)}`)].filter(Boolean);
   const guide = own >= 0 ? T('入力された金額', 'The amount you entered') : T('70歳以上の世帯の目安。車の購入費を除く。<br>出典：<a href="https://limo.media/articles/-/149015" target="_blank" rel="noopener">LIMO</a>（2025年の家計調査に基づく試算）', 'Typical for households aged 70 and over, without buying the car.<br>Source: <a href="https://limo.media/articles/-/149015" target="_blank" rel="noopener">LIMO</a>, estimated from the 2025 Family Income and Expenditure Survey');
-  $('bars').innerHTML = `<div><b>${y.jr ? T('バス、電車、あんなカー', 'Bus, train, Anna-car') : T('バスとあんなカー', 'Bus and Anna-car')}</b><i><u class="b" style="width:${w(y.bus)}"></u><u class="v" style="width:${w(y.flex)}"></u><u class="r" style="width:${w(y.jr)}"></u><em>${y.counted.length ? yen(sum) : T('計算できる予定がありません', 'No trip can be counted')}</em></i>${parts.length ? `<small>${parts.join(T('、', ', '))}</small>` : ''}</div>`
+  $('bars').innerHTML = `<div><b>${y.jr ? T('バス、電車、あんなカー', 'Bus, train, Anna-car') : T('バスとあんなカー', 'Bus and Anna-car')}</b><i><u class="b" style="width:${w(y.bus)}"></u><u class="v" style="width:${w(y.flex)}"></u><u class="r" style="width:${w(y.jr)}"></u><em>${y.counted.length ? yen(sum) + (y.left_out.some(i => out.results[i].kind === 'hard') ? `<span>${T('（タクシー代を除く）', ' (without taxi fares)')}</span>` : '') : T('計算できる予定がありません', 'No trip can be counted')}</em></i>${parts.length ? `<small>${parts.join(T('、', ', '))}</small>` : ''}</div>`
     + `<div><b>${T('車の維持費', 'Keeping a car')}</b><i><u class="c" style="width:${w(car)};padding:0"></u><em>${own >= 0 ? '' : T('約', 'about ')}${yen(car)}</em></i><small>${guide}</small></div>`;
   const reason = r => r.kind === 'hard' ? T('バスやあんなカーでは行けないため', 'not possible by bus or Anna-car') : r.kind === 'unknown' ? T('対象範囲外のため', 'outside the area covered') : r.kind === 'partial' || r.partial ? T('駅から先の運賃を計算していないため', 'fare beyond the station not calculated') : T('運賃が不明なため', 'fare not known');
   $('ynote').hidden = !y.left_out.length;
@@ -480,6 +480,7 @@ function drawPlan() {
     });
     return c;
   }));
+  $('hint').textContent = plan.length ? T('ほかの予定も入れると、一週間分をまとめて調べられます。', 'Add your other trips to check the whole week at once.') : T('まずは通院など、予定を一つ入れてみてください。', 'Start with one trip, such as a hospital visit.');
   $('run').disabled = !plan.length; $('run').textContent = plan.length ? T(`${plan.length}件をまとめて調べる`, `Check ${plan.length} trip${plan.length === 1 ? '' : 's'}`) : T('まとめて調べる', 'Check all trips');
 }
 let problem = '';
