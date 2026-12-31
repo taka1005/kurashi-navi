@@ -529,6 +529,7 @@ function setLang(l) {
   form(); drawPlan(); showProblem(); tell(told); sources(); redraw(); dots(); if (!$('v-week').hidden) drawWeek();
 }
 document.querySelectorAll('button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+$('foot').onclick = () => { show('help'); $('note').scrollIntoView(); $('note').focus({ preventScroll: true }); };
 // The contact address is put together only when the button is pressed, so that programs collecting addresses do not find it in the files.
 $('mail').onclick = () => {
   const to = [128, 112, 114, 60, 131, 116, 121, 77, 67, 63, 59, 61, 110, 121, 112, 127].map((c, i) => String.fromCharCode(c - 11 - i % 5)).reverse().join(''), a = document.createElement('a');
