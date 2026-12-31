@@ -48,10 +48,10 @@ const check = trips => new Promise((yes, no) => {
 const home = { n: '出発地', p: [36.30612, 138.86431] };
 const EXAMPLE = [
   { d: 1, o: home, s: [{ n: '碓氷病院', en: 'Usui Hospital', p: [36.3163, 138.85874], a: '10:15', b: '11:45' }, { n: 'ベイシアモール', en: 'Beisia Mall', p: [36.33361, 138.9245], a: '12:40', b: '13:40' }] },
-  { d: 2, o: home, s: [{ n: '高崎市の病院', en: 'Hospital in Takasaki', p: [36.334, 139.022], a: '14:00', b: '15:20' }] },
-  { d: 3, o: home, s: [{ n: '墓参り', en: 'Cemetery visit', at: ['すみれケ丘霊園', 'Sumiregaoka Cemetery'], p: [36.28714, 138.87447], a: '14:00', b: '14:40' }] },
-  { d: 5, o: home, s: [{ n: '買い物', en: 'Shopping', at: ['ベイシアモール', 'Beisia Mall'], p: [36.33361, 138.9245], a: '17:00', b: '18:00' }] },
-  { d: 6, o: home, s: [{ n: '磯部温泉', en: 'Isobe Onsen', p: [36.30026, 138.84665], a: '10:00', b: '12:00' }] }];
+  { d: 2, o: home, s: [{ n: '高崎駅', en: 'Takasaki Station', p: [36.32215, 139.01125], a: '14:00', b: '16:00' }] },
+  { d: 3, o: home, s: [{ n: '東横野公民館', en: 'Higashi-Yokono Community Center', p: [36.29785, 138.87927], a: '13:30', b: '15:00' }] },
+  { d: 5, o: home, s: [{ n: 'ベイシアモール', en: 'Beisia Mall', p: [36.33361, 138.9245], a: '17:00', b: '18:00' }] },
+  { d: 6, o: home, s: [{ n: 'おぎのやドライブイン', en: 'Oginoya Drive-in', p: [36.33497, 138.73926], a: '12:00', b: '13:30' }] }];
 const sets = { week: { trips: EXAMPLE, out: null }, mine: { trips: [], out: null } };
 let set = 'week', at = 0, legAt = 0;
 const cur = () => sets[set];
@@ -128,7 +128,7 @@ const route = s => T(s.route, s.route_en) + (s.sign && s.mode === 'bus' ? T(`（
 function steps(trip, r, k) { // the timeline of one leg
   const L = r.legs[k], n = trip.s.length, li = (time, html, small, cls = '', about = '') =>
     `<li class="${cls}"><time>${time}${about ? `<small>${about}</small>` : ''}</time><i></i><div>${html}${small ? `<small>${small}</small>` : ''}</div></li>`;
-  const spotName = s => s.at ? T(...s.at) : placeName(s), from = k ? spotName(trip.s[k - 1]) : '', to = k < n ? spotName(trip.s[k]) : '';
+  const from = k ? placeName(trip.s[k - 1]) : '', to = k < n ? placeName(trip.s[k]) : '';
   const S = L.steps, foot = s => s && s.mode === 'walk' ? T(`徒歩約${s.min}分（直線距離${s.m}m）`, `Walk about ${s.min} min (${s.m} m in a straight line)`) : '';
   const around = T('ごろ', 'about'), until = T('まで', 'by'), flexish = i => S[i] && S[i].mode === 'flex';
   const gone = r.gateways.length, startAt = k && gone && S[0].mode !== 'walk' && S[0].from === r.gateways[0].name;
