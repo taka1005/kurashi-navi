@@ -20,7 +20,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button{background:none;border:0;color:#fff;min-height:48px;padding:0 16px;border-radius:8px}
 nav button[aria-current=page]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 nav{margin-right:-16px}
-h1 span{display:inline-block}
+h1 span,.det h2 span,.year h2 span{display:inline-block}
 .leaflet-tile-pane{opacity:.5}
 .view[hidden]{display:none}
 .lead{background:var(--plum);color:#fff;padding-block:18px 26px}
@@ -82,7 +82,7 @@ h1 span{display:inline-block}
 .lb.rt span{transform:translate(18px,-50%)}
 .lb.rt2 span{transform:translate(14px,40%)}
 .lb.lf span{transform:translate(calc(-100% - 18px),-50%)}
-html[lang=en] .ask span,html[lang=en] h1 span{white-space:pre-wrap}
+html[lang=en] .ask span,html[lang=en] h1 span,html[lang=en] .year h2 span{white-space:pre-wrap}
 .year{background:var(--petal)}
 .year .pad{padding-block:34px}
 .year h2{font-size:28px}

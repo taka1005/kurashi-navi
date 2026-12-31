@@ -330,7 +330,7 @@ function drawWeek() {
 function drawTrip() {
   const trip = cur().trips[at], r = cur().out.results[at], [k, icon, , answer] = look(r), n = r.legs.length;
   document.querySelectorAll('.card').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === at));
-  $('det').innerHTML = `<h2>${T(`${day(trip.d)}曜 `, `${day(trip.d)} `)}${trip.s[0].a.replace(/^0/, '')}　${esc(trip.s.map(placeName).join(' → '))}</h2><p class="ans c-${k}">${I[icon]}<span>${esc(answer)}</span></p>`
+  $('det').innerHTML = `<h2><span>${T(`${day(trip.d)}曜 `, `${day(trip.d)} `)}${trip.s[0].a.replace(/^0/, '')}　</span>${trip.s.map((s, i) => `<span>${esc(placeName(s))}${i < trip.s.length - 1 ? '&nbsp;→&nbsp;' : ''}</span>`).join('')}</h2><p class="ans c-${k}">${I[icon]}<span>${esc(answer)}</span></p>`
     + (notes(trip, r).length ? `<div class="msg">${notes(trip, r).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '')
     + (r.kind === 'hard' ? taxi(trip) : '')
     + (n ? `<div class="seg" role="group">${r.legs.map((_, i) => `<button data-w="${i}" aria-pressed="${i === legAt}">${legName(i, n)}</button>`).join('')}</div><ol class="trip">${steps(trip, r, legAt)}</ol>`
