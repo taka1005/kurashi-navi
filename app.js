@@ -270,6 +270,7 @@ function ground(m, pick) { // pick: what to do when a mark is pressed; without i
   };
   m.on('moveend', draw); m.ground = draw; draw();
 }
+const hint = () => { const tap = matchMedia('(pointer: coarse)').matches; return T(`住所か施設名、または地図を${tap ? 'タップ' : 'クリック'}`, `Address, place, or ${tap ? 'tap' : 'click'} the map`); };
 const redraw = () => [m1, m2].forEach(m => m && m.ground && m.ground());
 let m1, g1, m2, g2;
 function drawMap() {
@@ -431,11 +432,11 @@ function wire(q, i) {
   box.onkeydown = e => { const b = document.activeElement; if (e.key === 'ArrowDown' && b.nextElementSibling) { e.preventDefault(); b.nextElementSibling.focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (b.previousElementSibling || q).focus(); } if (e.key === 'Escape') { close(); q.focus(); } };
 }
 function form() {
-  $('q0').placeholder = T('安中市内の住所か施設名', 'Address or place in Annaka');
+  $('q0').placeholder = hint();
   $('q0').value = PLACE[origin.n] ? placeName(origin) : origin.n;
   $('stops').replaceChildren(...stops.map((s, k) => {
     const i = k + 1, d = el('div', null, 'stop');
-    d.innerHTML = `<div class="hd"><label for="q${i}">${T('行き先', 'Destination')}${stops.length > 1 ? ' ' + i : ''}</label>${k ? `<button type="button" aria-label="${T(`行き先${i}を消す`, `Remove destination ${i}`)}">×</button>` : ''}</div><div class="f"><input class="q" id="q${i}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="o${i}" placeholder="${T('住所か施設名', 'Address or place')}"><div class="opts" id="o${i}" role="listbox"></div></div><div class="tm"><label><input type="time" aria-label="${T('着く時刻', 'Arrival time')}">${T('に着く', 'arrive')}</label><label><input type="time" aria-label="${T('出る時刻', 'Leaving time')}">${T('に出る', 'leave')}</label></div>`;
+    d.innerHTML = `<div class="hd"><label for="q${i}">${T('行き先', 'Destination')}${stops.length > 1 ? ' ' + i : ''}</label>${k ? `<button type="button" aria-label="${T(`行き先${i}を消す`, `Remove destination ${i}`)}">×</button>` : ''}</div><div class="f"><input class="q" id="q${i}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="o${i}" placeholder="${hint()}"><div class="opts" id="o${i}" role="listbox"></div></div><div class="tm"><label><input type="time" aria-label="${T('着く時刻', 'Arrival time')}">${T('に着く', 'arrive')}</label><label><input type="time" aria-label="${T('出る時刻', 'Leaving time')}">${T('に出る', 'leave')}</label></div>`;
     const q = d.querySelector('.q'), [a, b] = d.querySelectorAll('.tm input'); q.value = PLACE[s.n] ? placeName(s) : s.n; a.value = s.a; b.value = s.b; a.onchange = () => s.a = a.value; b.onchange = () => s.b = b.value;
     wire(q, i); if (k) d.querySelector('.hd button').onclick = () => { stops.splice(k, 1); form(); dots(1); }; return d;
   }));

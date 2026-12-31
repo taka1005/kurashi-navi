@@ -248,3 +248,6 @@ nav button{padding:0 6px}
 @media(max-width:900px){.sup li{grid-template-columns:minmax(0,1fr)}}
 .bk.tx{background:#f0eeee}
 .bk.tx a{color:var(--plum)}
+.q::placeholder{font-size:17px}
+@media(max-width:600px){.q::placeholder{font-size:16px}}
+@media(max-width:380px){.q::placeholder{font-size:14px}}
