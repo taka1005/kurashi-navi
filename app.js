@@ -529,6 +529,11 @@ function setLang(l) {
   form(); drawPlan(); showProblem(); tell(told); sources(); redraw(); dots(); if (!$('v-week').hidden) drawWeek();
 }
 document.querySelectorAll('button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+// The contact address is put together only when the button is pressed, so that programs collecting addresses do not find it in the files.
+$('mail').onclick = () => {
+  const to = [128, 112, 114, 60, 131, 116, 121, 77, 67, 63, 59, 61, 110, 121, 112, 127].map((c, i) => String.fromCharCode(c - 11 - i % 5)).reverse().join(''), a = document.createElement('a');
+  a.textContent = to; a.href = 'mailto:' + to + '?subject=' + encodeURIComponent(T('免許返納くらしナビについて', 'About the Life Without Driving site')); $('mail').replaceWith(a); a.focus();
+};
 $('lang').onclick = () => setLang(lang === 'en' ? 'ja' : 'en');
 stops = [fresh()]; wire($('q0'), 0); show('form'); setLang('ja');
 Promise.all([fetch('map.json').then(r => r.json()).then(x => { rings = x.rings; lines = x.lines; flexStops = x.flex; }), loadPlaces()]).then(() => { redraw(); }).catch(() => {});

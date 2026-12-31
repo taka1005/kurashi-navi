@@ -251,3 +251,5 @@ nav button{padding:0 6px}
 .q::placeholder{font-size:17px}
 @media(max-width:600px){.q::placeholder{font-size:16px}}
 @media(max-width:380px){.q::placeholder{font-size:14px}}
+.mail button{min-height:48px;padding:0 20px;border-radius:8px;border:2px solid var(--plum);background:#fff;color:var(--plum);font-weight:700}
+.mail a{display:inline-block;min-height:48px;line-height:48px;font-weight:700;overflow-wrap:anywhere}
