@@ -163,6 +163,8 @@ footer button{background:none;border:0;padding:0;min-height:44px;color:#fff;text
 .day{flex-direction:row;align-items:stretch}
 .day>b{width:34px;align-self:center;font-size:21px}
 nav{gap:0;margin:0 -9px}
+body[data-v=form] .name{flex-direction:column;align-items:flex-start}
+body[data-v=form] .name small{order:-1;border:0;padding:0;font-weight:400;line-height:1.5}
 body[data-v=form] nav{order:-1;width:100%}
 body[data-v=form] .top{padding-top:8px}
 nav button{padding:0 9px;font-size:16px}
