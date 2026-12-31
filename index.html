@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免許返納くらしナビ</title>
+<meta name="description" content="群馬県安中市で、車がなくても公共交通で一週間の用事が成り立つかを調べるサイトです。">
+<meta name="robots" content="noindex"><!-- trial: remove when the entry is submitted -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="style.css">
+</head><body data-v="form">
+<header><div class="pad top"><p class="name"><button data-v="form" data-en="Life Without Driving">免許返納くらしナビ</button> <small data-en="Annaka, Gunma, Japan">群馬県安中市</small></p>
+<nav id="nav"><button data-v="form" data-en="Plan a week">予定を入れる</button><button data-v="mine" data-en="Results" hidden>結果</button><button data-v="week" data-en="Example results">結果の例</button><button data-v="help" data-en="About">このサイトについて</button><button id="lang" lang="en">English</button></nav></div></header>
+<main>
+<section class="view" id="v-week" hidden>
+<div class="lead pad"><p class="ex" id="sample" data-en="These are example results.">これは結果の例です。</p><h1 id="head"></h1><p id="rest"></p><p class="note" data-en="Select a trip to see how to get there.">予定を選ぶと、行き方が表示されます。</p><div class="week" id="week"></div></div>
+<div id="ready"><div class="main"><div class="det" id="det" aria-live="polite"></div><div class="map" id="map"></div></div>
+<div class="year"><div class="pad"><h2 data-en="Cost per year, if every week is like this">毎週続けた場合の、年間の費用</h2><div class="bars" id="bars"></div>
+<p class="own"><label><span data-en="What your own car costs a year (yen): ">ご自分の車の年間維持費（円）：</span><input id="own" type="number" inputmode="numeric" min="0" step="1000" placeholder="253000"></label></p><div class="left" id="ynote" hidden></div><div class="sup"><h3 data-en="Support from Annaka City">安中市の支援</h3><ul>
+<li><a href="https://www.city.annaka.lg.jp/page/1441.html" target="_blank" rel="noopener" data-en="When you give up your licence">免許を返したとき</a><p><span data-en="Aged 65 or over: taxi vouchers worth ¥6,000, and the fee for a driving record certificate.">65歳以上に、タクシー利用券6,000円分と、運転経歴証明書の手数料の補助。</span></p></li>
+<li><a href="https://www.city.annaka.lg.jp/page/1909.html" target="_blank" rel="noopener" data-en="Everyday taxi fares">ふだんのタクシー代</a><p data-en="Taxi vouchers for people aged 75 or over (70 in the Matsuida area) and others who find it hard to use buses and trains.">バスや電車などの利用が難しい、75歳以上（松井田地域は70歳以上）の方などに、タクシー利用券。</p></li>
+<li><a href="https://www.city.annaka.lg.jp/page/1438.html" target="_blank" rel="noopener" data-en="Buying a mobility scooter">シニアカーを買うとき</a><p data-en="Aged 65 or over and gave up a licence: one third of the price, up to ¥100,000.">免許を返した65歳以上に、購入費の3分の1（上限10万円）の補助。</p></li>
+<li class="etc"><span data-en="Also:">ほかに：</span><a href="https://www.city.annaka.lg.jp/page/1930.html" target="_blank" rel="noopener" data-en="Mobile shop">移動販売車</a><a href="https://www.city.annaka.lg.jp/page/1945.html" target="_blank" rel="noopener" data-en="Wheelchair car to borrow">車いすで乗れる車の貸出</a><a href="https://www.city.annaka.lg.jp/page/31346.html" target="_blank" rel="noopener" data-en="Booklet of services for older people">高齢者サービスのしおり</a></li></ul>
+<p class="when" data-en="From the city’s website, December 31, 2026. Other conditions apply; please confirm with the city.">2026年12月31日時点の市の情報です。ほかにも条件があります。詳しくは市にご確認ください。</p></div></div></div></div>
+</section>
+<section class="view" id="v-form"><div class="lead pad"><h1 class="ask"><span data-en="If I give up my licence, ">免許を返しても、</span><span data-en="can I still get around?">生活は成り立つ？</span></h1><div class="week plan" id="plan"></div><div class="run"><p data-en="Enter the trips you make in a normal week.">ふだんの一週間の予定を入れてください。</p><button class="exb" id="run" disabled></button></div></div>
+<div class="main"><form class="form" onsubmit="return false"><h2 data-en="Add a trip">予定を追加</h2>
+<div class="f"><label for="q0" data-en="Start">出発地</label><input class="q" id="q0" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="o0"><div class="opts" id="o0" role="listbox"></div></div>
+<div id="stops"></div><button type="button" class="next" id="next" data-en="+ Add another stop">＋ 次の行き先</button>
+<p style="margin:0 0 18px;font-size:16px" data-en="You can also press a mark, or anywhere in the city, on the map. Each trip ends back at the start.">地図の印や、市内の好きな場所を押しても選べます。最後は出発地へ戻ります。</p>
+<div class="f"><b id="dl" data-en="Days (choose any)">曜日（いくつでも）</b><div class="pick many" id="days" role="group" aria-labelledby="dl"></div></div>
+<p class="err" id="err" role="alert"></p><button type="button" class="go" id="add" style="width:100%" data-en="Add this trip">この予定を追加</button></form><div class="mapbox"><p class="tell" id="tell" role="status" hidden></p><div class="map" id="map2"></div><ul class="legend"></ul></div></div></section>
+<section class="view help" id="v-help" hidden><div class="pad"><h1 data-en="About">このサイトについて</h1>
+<p style="margin-top:16px;font-size:24px;font-weight:700;line-height:1.5" data-en="If I give up my licence, how will I get to the hospital or the shops?">免許を返したら、病院や買い物にどうやって行けばいいのか。</p>
+<p style="margin-top:12px" data-en="It matters that people who feel uneasy about driving can give up their licence without worry. It matters to them, and to everyone who lives in the same town.">運転に不安を感じている方が、安心して免許を返せること。それは、本人にとっても、まちで暮らす誰にとっても大切なことです。</p>
+<p style="margin-top:12px" data-en="But some people cannot take that step, because they do not know whether life without a car would work. Where buses and trains are few, it has been hard to cover everyday trips by public transport alone.">けれど、車のない生活が成り立つのかわからず、返納に踏み切れない方がいます。バスや電車の少ない地域では、公共交通だけで用事を済ませるのは難しいことでした。</p>
+<p style="margin-top:12px" data-en="That is starting to change. Shared vehicles that run when people book them are appearing in many areas, and self-driving vehicles are coming into use. As these spread, people will be able to give up their cars and go on living in the places they know. We believe that knowing this can ease the worry about giving up a licence.">その状況は、変わり始めています。予約に合わせて走る乗合の車が各地で走りはじめ、自動運転の実用化も進んでいます。こうした移動手段が広がれば、車を手放しても、住み慣れた地域で暮らし続けられる。そのことが伝われば、返納への不安は減らせると考えています。</p>
+<p style="margin-top:12px" data-en="This site covers Annaka City, Gunma, where Anna-car, a shared service that you book, started in March 2026. It checks whether your usual week of trips would work without a car.">このサイトは、2026年3月に予約制の乗合交通「あんなカー」が始まった群馬県安中市を対象に、車がなくても、いつもの一週間の用事が成り立つかを調べるものです。</p>
+<h2 data-en="How to use it">使い方</h2><ol><li data-en="Add each trip: start, destination, days and times.">出発地、行き先、曜日、時刻を入力し、予定を追加します。</li><li data-en="Enter the week, then check all trips together.">一週間分の予定を入力したら、まとめて調べます。</li><li data-en="Select a trip in the results to see its stops and times.">結果の予定を選ぶと、乗り場と時刻が表示されます。</li></ol>
+<h2 data-en="Coverage">対象範囲</h2><dl>
+<div><dt data-en="Services">対象の交通機関</dt><dd data-en="Annaka City buses, Anna-car (a shared service that you book), the JR Shin-etsu Line (Takasaki–Yokokawa) and the Usui Line bus (Yokokawa–Karuizawa).">安中市の路線バス、あんなカー（予約制の乗合交通）、JR信越線（高崎〜横川）、碓氷線のバス（横川〜軽井沢）</dd></div>
+<div><dt data-en="Not included">対象外</dt><dd data-en="The Annaka Station–City Hall bus, and travel beyond Takasaki and Karuizawa stations.">安中駅〜市役所線のバス、高崎駅および軽井沢駅から先の交通機関</dd></div>
+<div><dt data-en="Days">対象日</dt><dd data-en="A week without public holidays. City buses and Anna-car do not run on Sundays, public holidays, or December 30 – January 3.">祝日を含まない一週間。安中市の路線バスとあんなカーは、日曜、祝日、12月30日〜1月3日は運休です。</dd></div>
+</dl>
+<h2 data-en="How trips are calculated">計算の条件</h2><dl>
+<div><dt data-en="Walking">徒歩</dt><dd data-en="Stops within 300 m in a straight line, at 60 m a minute.">直線距離で300m以内の乗り場を対象とし、分速60mで計算します。</dd></div>
+<div><dt data-en="Changes">乗り換え</dt><dd data-en="Up to one change each way, with a wait of up to 90 minutes. A direct service is preferred unless a change saves more than 30 minutes.">乗り換えは片道1回まで、待ち時間は90分以内とします。乗り換えで30分を超える短縮にならない場合は、直通の便を優先します。</dd></div>
+<div><dt data-en="JR fares">JRの運賃</dt><dd><span data-en="Adult cash fares: JR East fares since March 14, 2026, and ¥520 for the ">大人・現金の運賃で計算します。JR信越線は2026年3月14日改定の普通運賃、</span><a href="https://www.jrbuskanto.co.jp/wp-content/uploads/%E7%A2%93%E6%B0%B7%E7%B7%9A.pdf" target="_blank" rel="noopener" data-en="Usui Line bus">碓氷線のバス</a><span data-en=".">は片道520円です。</span></dd></div>
+<div><dt data-en="Anna-car">あんなカー</dt><dd data-en="Ride times are estimated from past rides over similar distances. A change between the Annaka and Matsuida areas takes 15 minutes.">乗車時間は、同程度の距離の利用実績から推計します。安中エリアと松井田エリアの間の乗り継ぎは15分とします。</dd></div>
+<div><dt data-en="Beyond Takasaki and Karuizawa">高崎・軽井沢方面</dt><dd data-en="Results cover the trip as far as Takasaki or Karuizawa station, with 20 minutes between the station and the destination.">高崎駅または軽井沢駅までの経路を表示します。駅から目的地までの移動時間は20分とします。</dd></div>
+<div><dt data-en="Car">自動車</dt><dd data-en="1.3 times the straight-line distance, at 30 km/h.">直線距離の1.3倍を時速30kmで走行するものとします。</dd></div>
+<div><dt data-en="Taxi">タクシー</dt><dd><span data-en="Based on the ">2026年3月16日適用の</span><a href="https://wwwtb.mlit.go.jp/kanto/content/000367434.pdf" target="_blank" rel="noopener" data-en="upper fare for ordinary cars">普通車の上限運賃</a><span data-en=" in force since March 16, 2026: ¥600 up to 1.237 km, then ¥100 per 239 m.">（1.237kmまで600円、以降239mごとに100円）に基づく概算です。</span></dd></div>
+</dl>
+<h2 data-en="Data sources">データの出典</h2><dl>
+<div><dt data-en="Anna-car">あんなカー</dt><dd id="src-flex"></dd></div>
+<div><dt data-en="City buses">安中市の路線バス</dt><dd id="src-bus"></dd></div>
+<div><dt data-en="Trains and the Usui Line bus">鉄道、碓氷線のバス</dt><dd><span data-en="Based on the "></span><a href="https://timetables.jreast.co.jp/" target="_blank" rel="noopener" data-en="JR East timetable">JR東日本の時刻表</a><span data-en=" (January 2027).">（2027年1月）に基づき作成</span></dd></div>
+<div><dt data-en="City boundary, schools, medical institutions">市の境界、学校、医療機関</dt><dd><span data-en="National Land Numerical Information, Ministry of Land, Infrastructure, Transport and Tourism (">国土交通省「国土数値情報」（</span><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html" target="_blank" rel="noopener" data-en="boundary 2026">行政区域2026年</a><span data-en=", ">、</span><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html" target="_blank" rel="noopener" data-en="schools 2023">学校2023年度</a><span data-en=", ">、</span><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P04-2020.html" target="_blank" rel="noopener" data-en="medical institutions 2020">医療機関2020年度</a><span data-en="), edited.">）を加工して作成</span></dd></div>
+<div><dt data-en="Addresses">住所</dt><dd><span data-en="">国土交通省「</span><a href="https://nlftp.mlit.go.jp/isj/" target="_blank" rel="noopener" data-en="Location Reference Information">位置参照情報</a><span data-en=", Ministry of Land, Infrastructure, Transport and Tourism, edited.">」を加工して作成</span></dd></div>
+<div><dt data-en="Shops, banks, post offices">店舗、銀行、郵便局</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-en="© OpenStreetMap contributors">© OpenStreetMap contributors</a><span data-en=" (">（</span><a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener" data-en="ODbL">ODbL</a><span data-en="), as of December 31, 2026, and the names of Anna-car stops.">、2026年12月31日時点）、およびあんなカーの乗降地点の名称</span></dd></div>
+<div><dt data-en="Map">地図</dt><dd><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener" data-en="Geospatial Information Authority of Japan">国土地理院</a></dd></div>
+</dl>
+<h2 data-en="Please note">ご利用にあたって</h2><ul>
+<li data-en="Results are estimates based on published timetables and past rides. They do not reflect delays or whether Anna-car can be booked.">結果は、公表されている時刻表と利用実績に基づく目安です。遅延やあんなカーの予約状況は反映していません。</li>
+<li data-en="Places on the map are as of the date of each source. Later openings and closures may not be shown.">地図上の施設は、各データの作成時点のものです。その後の開業や閉業は反映されていない場合があります。</li>
+<li data-en="What you enter is processed in your browser and is neither sent nor saved. To display the map, the area you view is sent to the map provider.">入力した内容はブラウザ内で処理し、送信や保存は行いません。地図の表示にあたり、表示範囲の情報が地図の提供元に送信されます。</li>
+<li data-en="This is an unofficial site made by an individual. Please do not contact the bus companies, JR or Annaka City about it.">本サイトは個人が制作した非公式のサイトです。交通事業者および安中市へのお問い合わせはご遠慮ください。</li></ul></div></section>
+</main>
+<footer><div class="pad" data-en="Accuracy and completeness are not guaranteed. Check the latest timetable before you travel.">内容の正確性および完全性は保証されません。お出かけの前に、最新の時刻表をご確認ください。</div></footer>
+<script src="leaflet/leaflet.js"></script><script src="app.js"></script></body></html>
